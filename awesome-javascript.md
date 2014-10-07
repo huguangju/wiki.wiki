@@ -4,7 +4,7 @@
 非常棒的Javascript库、资源和有趣的玩意。
 
 * [Awesome JavaScript](#awesome-javascript)
-  * [包管理器](#package-managers)
+  * [包管理器](#包管理器)
   * [加载器](#loaders)
   * [测试框架](#testing-frameworks)
   * [QA工具](#qa-tools)
@@ -60,7 +60,7 @@
 ----
 
 
-## Package Managers
+## 包管理器
 
 *Host the javascript libraries and provide tools for fetching and packaging them.*
 
