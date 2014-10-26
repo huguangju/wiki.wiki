@@ -46,7 +46,7 @@
 
  + 采用 **Hibernate Validator** 与Spring MVC作后端数据验证，以防止用户恶意攻击；
 
- + 标配工具库：**Apache Commons Langs** 、**Guava** 、**Apache Commons IO**；
+ + 标配工具库：**Apache Commons Langs3** 、**Guava** 、**Apache Commons IO**；
 
  + 使用 **Dozer** 来进行异构对象间的复制拷贝；
 
