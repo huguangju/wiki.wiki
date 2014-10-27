@@ -44,17 +44,23 @@
 
  + **Slf4j**已经成为Logger的事实标准API，无需多说（在Cluster环境下，考虑使用Logstash做集中化的日志管理）；
 
- + 采用 **Hibernate Validator** 与Spring MVC作后端数据验证，以防止用户恶意攻击；
+ + 请求参数的校验，采用JSR303 Bean Validator实现的 **Hibernate Validator**，以防止用户恶意攻击；
 
  + 标配工具库：**Apache Commons Langs3** 、**Guava** 、**Apache Commons IO**；
 
- + 使用 **Dozer** 来进行异构对象间的复制拷贝；
+ + 使用 **Dozer** 进行异构对象间的复制，隔绝变化影响，隐藏细节，解决对外暴露的DTO和应用内部的领域对象是不同的类型的问题；
 
  + 使用 **Spring Mail** 发送邮件，在开发测试环境中，使用GreenMail模拟Smtp Server；
 
  + 充分使用集中配置加强系统灵活性，例如，后台contextPath、前端页面访问后缀、文件上传大小限制、数据库连接等；
 
- + 使用Sonar进行代码质量管理，是除SCM, CI, Issue Tracker和Wiki外，另一个必不可少的项目管理软件；
+ + 使用 **Sonar** 进行代码质量管理，是除SCM, CI, Issue Tracker和Wiki外，另一个必不可少的项目管理软件；
+ 
+ + 使用 **Gitlab**（类似Github，但免费开源）在服务器搭建可视化的代码版本管理、缺陷跟踪、代码审查；
+
+ + 使用 **Nexus** 搭建maven私仓，可以降低中央仓库负荷、节省外网带宽、加速Maven构建、自己部署构建等，从而高效地使用Maven；
+ 
+ + 使用JUnit + Mockit + AssertJ 作单元测试；
     
     
 ## JSP、Javascript、CSS 相关
@@ -91,3 +97,5 @@
  + 开发组应定时（如每周一或周末）针对项目做技术或业务上的交流讨论，头脑风暴，集思广益。还是那句话，磨刀不误砍柴功。
     
  + 加强代码质量审查，前车之鉴，尽量避免写出难以维护的代码。
+
+ + 可考虑建立公司内部的技术博客站，方便技术积累与沉淀，又方便新手在老项目中遇到问题后可快速解决，避免浪费大量时间。毕竟会产生人员更迭，不可能所有东西都口口相传。如果懒一点，公司可利用CSDN之类的博客；
