@@ -66,10 +66,15 @@
 ## JSP、Javascript、CSS 相关
     
  + 使用 **Spring MVC** 表单标签，在JSP中更轻松地展示Model数据；  
+
  + 使用JSP2.1的 **Taglib** 编写一些JSP代码片段及可复用的组件之类的东西，充分模块化与解耦；     
+
  + 使用 **YUICompressor** 压缩CSS和JavaScript文件，顺便还能混乱里面的符号。并考虑做在线压缩功能 ；  
+
  + 采用Twitter Bootstrap写页面；  
+
  + 采用JQuery Validate作前端数据验证；  
+
  + 用HTML5语义化结构标签写页面结构；
 
 ## 项目相关
