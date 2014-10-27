@@ -149,6 +149,10 @@
      > firefox不支持hand，但ie支持pointer  
        解决方法：统一使用pointer
 
+   + [FireFox下文本框/域百分比padding bug解决](http://www.zhangxinxu.com/wordpress/2012/11/firefox-input-textarea-percent-padding-bug-fixed/)
+     > 在流体布局控，经常会遇到文本框以及文本域宽度100%自适应显示的情况。
+
+
 
 ---
 
