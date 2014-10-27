@@ -1,7 +1,43 @@
 ## 跨浏览兼容
 [inline-block 前世今生](http://ued.taobao.org/blog/2012/08/inline-block/)  
-[那些年我们一起清除过的浮动](http://www.iyunlu.com/view/css-xhtml/55.html)
+[那些年我们一起清除过的浮动](http://www.iyunlu.com/view/css-xhtml/55.html)  
 [CSS3 transition规范的实际使用经验](http://isux.tencent.com/css3-transition.html)
+
+===
+
++ 流程化解决CSS兼容
+ + 浏览器兼容性测试工具
+   + [browsers](https://spoon.net/browsers/)
+
+ + CSS重置或正规化 
+   + Normalize.css(http://necolas.github.com/normalize.css/)
+
+ + 让你的基本布局可以在IE中运行  
+
+   > 在添加复杂的布置，压缩边界，z-index技巧或是其他高级的布局技巧，可以先看看IE中的布局。将容器中的模拟边界或其他基本页面要素抛出，确定在其他浏览器中看上去都一样。
+   或许可使用间隙属性或布置来替换边距。或许可避免滥用浮动属性。又或者可添加 ```overflow: hidden``` 或是给要素一个布局，来确保背景效果预期效果一样。
+
+ + [Firefox和IE的CSS兼容性问题](http://meditic.com/firefox%E5%92%8Cie%E7%9A%84css%E5%85%BC%E5%AE%B9%E6%80%A7%E9%97%AE%E9%A2%98%E6%BC%AB%E8%B0%88/)
+   + 设置最小高度：min-height 
+    
+      > 对于某些内容可变的层（比如用户评论），我们希望它有个最小的高度（比如30px）；同时又希望在内容比较多的时候，层的高度能自动撑开，也就是要求 ```height: auto``` 。这时候就可以设置css的min-height属性。min-height在Firefox里有效，但IE无法识别。可以使用下面这个解决方案：  
+      >> ```css .div_class{min-height:30px;height:auto !important;height:30px;} ```  
+     
+      > “**!important**” 是个非常好用的东西，比如padding属性就是一个例子:
+      >> 假设这样一个层：  
+        ```.div_name {width:100px;padding:10px;}```  
+        在IE里面，层的宽度是100px，四周的余空为10px；但是对于Firefox，层的宽度变成了100px+10px+10px=120px，对于宽度敏感的设计来说，整个就混乱了。怎么办呢？还是求助于“!important”吧。只要这样写就可以了：  
+        ```.div_name {width:80px !important;width:100px;padding:10px;}```  
+        因为80+10+10=100。正好让宽度 变成100px。  
+
+      > 边框宽度:
+      >> 有时候，我们给一个层加上边框 ，在Firefox里面也会出现宽度增加的情况，比如：  
+         ```.div_name {width:100px;padding:10px;border:2px solid #ccc;}```  
+         上面这个层，在Firefox里面的实际宽度等于100+10+10+2+2=124px，因为边框也会增加宽度。怎么办呢，还是靠“!important”，这样写就可以了：  
+         ```.div_name {width:76px !important;width:100px;padding:10px;border:2px solid #ccc;}```
+
+
+---
 
 ## CSS
 [CSS3 UI Lib](http://css3lib.alloyteam.com/)  
