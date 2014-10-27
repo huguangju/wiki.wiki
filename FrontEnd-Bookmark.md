@@ -5,7 +5,7 @@
 
 ===
 
-+ 流程化解决CSS兼容
++ [跨浏览器兼容性总结](http://qq704855854.blog.163.com/blog/static/191118355201452652454954/)  
  + 浏览器兼容性测试工具
    + [browsers](https://spoon.net/browsers/)
 
@@ -43,9 +43,113 @@
    + 图片默认有间距
      > 几个img标签放在一起的时候，有些浏览器会有默认的间距，加了问题一中提到的通配符也不起作用。  
        解决方案：使用float属性为img布局。  
-       备注：因为img标签是行内属性标签，所以只要不超出容器宽度，img标签都会排在一行里，但是部分浏览器的img标签之间会有个间距。去掉这个间距使用float是正道。
+       备注：因为img标签是行内属性标签，所以只要不超出容器宽度，img标签都会排在一行里，但是部分浏览器的img标签之间会有个间距。去掉这个间距使用float是正道。  
 
-   + [兼容多浏览器的CSS背景透明](http://mozilla.com.cn/post/21688/)
+   + CSS透明
+     + [兼容多浏览器的CSS背景透明](http://mozilla.com.cn/post/21688/)  
+        
+         ```css
+         .transparent{
+           filter:alpha(opacity=60); /*支持 IE 浏览器*/
+           -moz-opacity:0.6; /*支持 FireFox 浏览器*/
+           opacity:0.6; /*支持 Chrome, Opera, Safari 等浏览器*/
+         }
+         ```
+         
+ 
+   + FLOAT闭合（clearing float）
+
+     > 网页在某些浏览器上显示错位很多时候都是因为使用了float浮动而没有真正闭合，这也是div无法自适应高度的一个原因。如果父div没有设float而其子div却设了float的话,父div无法包住整个子DIV，这种情况一般出现在一个父DIV下包含多个子DIV。解决办法：  
+     >> 1.给父DIV也设上float;  
+        2.在所有子DIV后新加一个空DIV（目前Ext是这么做的），比如：  
+
+         ```html
+        .parent{width:100px;}
+        .son1{float:left;width:20px;}
+        .son2{float:left;width:80px;}
+        .clear{clear:both;margin:0;parding0;height:0px;font-size:0px;}
+
+        <div class="parent">
+          <div class="son1"></div>
+          <div class="son2"></div>
+          <div class="clear"></div>
+        </div>
+        ```
+
+   + 万能 float 闭合
+    > 将以下代码加入Global CSS 中，给需要闭合的div加上 class="clearfix" 即可，屡试不爽。  
+
+      ```css
+      <style>
+/* Clear Fix */
+.clearfix:after {content:".";display:block;height:0;clear:both;visibility:hidden;}
+.clearfix {display:inline-block;}
+/* Hide from IE Mac \*/
+.clearfix {display:block;}
+/* End hide from IE Mac */
+/* end of clearfix */
+</style>
+      ```  
+      ```:after```（伪对象）,设置在对象后发生的内容，通常和content配合使用，IE不支持此伪对象，非Ie 浏览器支持，所以并不影响到IE/WIN浏览器。这种的最麻烦。  
+
+   + **overflow:auto**
+     只要在父DIV的CSS中加上overflow:auto就搞定。举例：  
+
+     ```css
+     .parent{width:100px;overflow:auto}
+     .son1{float:left;width:20px;}
+     .son2{float:left;width:80px;}
+     ``` 
+
+     <div class="parent">
+       <div class="son1"></div>  
+       <div class="son2"></div>
+     </div>
+     
+   + 截字省略号  
+
+     ```css 
+     .hh {-o-text-overflow:ellipsis;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;} 
+     ```  
+
+     > 这个是在越出长度后会自行的截掉多出部分的文字，并以省略号结尾。技术是好技术，很多人都喜欢乱用，但注意Firefox并不支持。
+     >> 兼容FF的写法：  
+
+	  ```html
+	  <pre><div><p><span>截字省略号</span><p></div></pre>
+
+	  div{
+	    width:200px;/*容器的基本定义*/
+ 	    height:200px;background-color:#eee;
+	  }
+	  ```  
+
+	  ```css
+	  /* IE下的样式 */ 
+	  p span{display: block;
+	    width:200px;/*对宽度的定义,根据情况修改*/
+	    overflow: hidden;white-space: nowrap;text-overflow: ellipsis;
+	  }
+	  /* FF 下的样式 */ 
+	  p{clear:both;}
+	  p span{float:left;
+	   max-width:175px;   /*IE不能解释该属性，而FF可以*/
+	  }
+	  p:after{content:"...";}
+	  ```
+
+          原理是，外围元素之所以不能很好的延伸，问题出在了overflow上，因为overflow不可见（见W3C的解释）。  
+          现在只要将给外围元素添 加一个"overflow:auto"，就可以解决问题，结果是除了IE，真的可以解决。  
+          下来就要解决IE的问题了，再加上"_height:1%"，这个问题就完全解决了。
+          我试了一下，其实不加"_height:1%"在IE下也行，留着吧。  
+          <meta http-equiv="x-ua-compatible" content="ie=7" /> 
+          页面加上这句就可以让页面兼容IE7了
+
+   + **cursor:hand** 和 **cursor:pointer** 
+     > firefox不支持hand，但ie支持pointer  
+       解决方法：统一使用pointer
+
+
 ---
 
 ## CSS
