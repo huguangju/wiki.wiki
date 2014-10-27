@@ -10,7 +10,11 @@
    + [browsers](https://spoon.net/browsers/)
 
  + CSS重置或正规化 
-   + Normalize.css(http://necolas.github.com/normalize.css/)
+   + [Normalize.css](http://necolas.github.com/normalize.css/)
+
+ + CSS Hack
+   + [Selecotr Hack](https://github.com/huguangju/wiki/wiki/CSS-Selector-Hack)
+   + [DIV+CSS浏览器兼容说明](http://mozilla.com.cn/post/21689/)
 
  + 让你的基本布局可以在IE中运行  
 
@@ -36,7 +40,12 @@
          上面这个层，在Firefox里面的实际宽度等于100+10+10+2+2=124px，因为边框也会增加宽度。怎么办呢，还是靠“!important”，这样写就可以了：  
          ```.div_name {width:76px !important;width:100px;padding:10px;border:2px solid #ccc;}```
 
+   + 图片默认有间距
+     > 几个img标签放在一起的时候，有些浏览器会有默认的间距，加了问题一中提到的通配符也不起作用。  
+       解决方案：使用float属性为img布局。  
+       备注：因为img标签是行内属性标签，所以只要不超出容器宽度，img标签都会排在一行里，但是部分浏览器的img标签之间会有个间距。去掉这个间距使用float是正道。
 
+   + [兼容多浏览器的CSS背景透明](http://mozilla.com.cn/post/21688/)
 ---
 
 ## CSS
@@ -74,4 +83,5 @@
   [百度FEX](http://fex.baidu.com/)  
   [腾讯ISUX](http://isux.tencent.com/)  
   [AlloyDesigner](http://alloyteam.github.io/AlloyDesigner/)  
+  [跨浏览器开发必备知识库](http://subject.csdn.net/w3help/)
   
