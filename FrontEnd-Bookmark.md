@@ -3,6 +3,7 @@
 [那些年我们一起清除过的浮动](http://www.iyunlu.com/view/css-xhtml/55.html)  
 [CSS3 transition规范的实际使用经验](http://isux.tencent.com/css3-transition.html)  
 [CSS盒子模型](http://css-tricks.com/box-sizing/)
+[CSS browser hacks](http://browserhacks.com/)
 
 ===
 
