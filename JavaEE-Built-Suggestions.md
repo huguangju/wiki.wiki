@@ -1,11 +1,10 @@
 ### 关于JavaEE项目构建的若干建议
-<a href="javascript:;" onclick="$('#wiki-rightbar').remove();$('#wiki-body').css('margin-right','0px');">加宽页面 :watch: </a>
 
-## 规范数据库设计：
+## 规范数据库设计 
 
  + 统一字段命名，方便与系统间对接，减少不必要的复杂度。例如 name、create_by、create_date、update_by、remarks等字段各表统一使用。要以文档形式规定常用的字段名，避免各行其是。具体再作讨论；
 
- + 时间字段统一采用datetime格式，以避免混乱，至于Java中有简单的方式自动将string转为date数据类型，请正视；
+ + 时间字段统一采用datetime格式，以避免混乱，至于Java中有简单的方式自动将string转为date数据类型；
 
  + 表命名为 [系统名-]模块名-具体表，表与表字段皆用小写，命名可适当采用简写（要让人类一眼能看懂），如：ur-system-userinfo可写为ur-sys-user，可考虑省略系统名；
 
