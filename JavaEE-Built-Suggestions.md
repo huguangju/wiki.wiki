@@ -1,5 +1,5 @@
 ### 关于JavaEE项目构建的若干建议
-<a href="javascript:$('#wiki-rightbar').remove();$('#wiki-body').css('margin-right','0px');">加宽页面 :watch: </a>
+<a href="javascript:;" onclick="$('#wiki-rightbar').remove();$('#wiki-body').css('margin-right','0px');">加宽页面 :watch: </a>
 
 ## 规范数据库设计：
 
